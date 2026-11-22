@@ -26,7 +26,7 @@ RUN additionalPackages=" \
     && apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # Install PHP extensions
-RUN extensions="ast bcmath bitset blackfire brotli bz2 calendar csv dba enchant event exif ffi ftp gd gettext gmp inotify intl ip2location jsonpath judy ldap lz4 mailparse maxminddb mbstring md4c mongodb mysqli odbc opcache opentelemetry pcntl pdo_dblib pdo_firebird pdo_mysql pdo_odbc pdo_pgsql pgsql psr shmop snappy snmp soap sockets statgrab sysvmsg sysvsem sysvshm tidy timezonedb translit uuid uv vld xattr xhprof xpass xsl yac zephir_parser zip zstd" \
+RUN extensions="ast bcmath bitset blackfire brotli bz2 calendar csv dba enchant ev event exif ffi ftp gd gettext gmp inotify intl ip2location jsonpath judy ldap lz4 mailparse maxminddb mbstring md4c mongodb mysqli odbc opcache openswoole opentelemetry pcntl pdo_dblib pdo_firebird pdo_mysql pdo_odbc pdo_pgsql pgsql psr shmop snappy snmp soap sockets ssh2 statgrab sysvmsg sysvsem sysvshm tidy timezonedb translit uuid uv vld xattr xhprof xpass xsl yac zephir_parser zip zstd" \
     && curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions \
     && chmod +x /usr/local/bin/install-php-extensions \
     && install-php-extensions $extensions \
