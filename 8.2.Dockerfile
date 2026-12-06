@@ -26,11 +26,11 @@ RUN additionalPackages=" \
     && apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # Install PHP extensions
-RUN extensions="amqp apcu ast bcmath bitset blackfire brotli bz2 calendar csv dba decimal ds enchant ev event excimer exif ffi ftp gd gearman gettext gmp gnupg grpc http igbinary imagick inotify intl ip2location json_post jsonpath judy ldap luasandbox lz4 lzf mailparse maxminddb mcrypt md4c memcache memcached memprof mongodb msgpack mysqli newrelic nsq oauth odbc opcache openswoole opentelemetry operator parle pcntl pcov pdo_dblib pdo_firebird pdo_mysql pdo_odbc pdo_pgsql pdo_snowflake pgsql phalcon php_trie pkcs11 pq protobuf pspell psr raphf redis rrd seasclick seaslog shmop simdjson smbclient snappy snmp soap sockets solr sourceguardian spx ssh2 statgrab stomp sync sysvmsg sysvsem sysvshm tensor tideways tidy timezonedb translit uploadprogress uuid uv vips vld wikidiff2 xattr xdebug xhprof xlswriter xmldiff xmlrpc xpass xsl yac yaml yar zephir_parser zip zmq zookeeper zstd" \
+RUN extensions="amqp apcu ast bcmath bitset blackfire brotli bz2 calendar csv dba decimal ds enchant ev event excimer exif ffi ftp gd gearman gettext gmp gnupg grpc http igbinary imagick inotify intl ip2location json_post jsonpath-4.0.0 judy ldap luasandbox lz4 lzf mailparse maxminddb mcrypt md4c memcache memcached memprof mongodb msgpack mysqli newrelic nsq oauth odbc opcache openswoole opentelemetry operator parle pcntl pcov pdo_dblib pdo_firebird pdo_mysql pdo_odbc pdo_pgsql pdo_snowflake pgsql phalcon php_trie pkcs11 pq protobuf pspell psr raphf redis rrd seasclick seaslog shmop simdjson smbclient snappy snmp soap sockets solr sourceguardian spx ssh2 statgrab stomp sync sysvmsg sysvsem sysvshm tensor tideways tidy timezonedb translit uploadprogress uuid uv vips vld wikidiff2 xattr xdebug xhprof xlswriter xmldiff xmlrpc xpass xsl yac yajl_stream yaml yar zephir_parser zip zmq zookeeper zstd" \
     && curl -sSLf -o /usr/local/bin/install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions \
     && chmod +x /usr/local/bin/install-php-extensions \
     && install-php-extensions $extensions \
-    && for ext in $extensions; do rm -f /usr/local/etc/php/conf.d/*php-ext-$ext.ini; done
+    && for ext in $extensions; do rm -f /usr/local/etc/php/conf.d/*php-ext-${ext%%-*}.ini; done
 
 # Configure locales (make en_US and nl_NL available)
 RUN sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen && \

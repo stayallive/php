@@ -29,6 +29,13 @@ $blacklist = [
     'xdiff',          // This one seems to cause build issues
 ];
 
+// Pin extensions to a specific version for a PHP version when the latest release dropped support for it
+$pinned = [
+    '8.2' => [
+        'jsonpath' => '4.0.0', // 5.0.0 requires PHP 8.3+
+    ],
+];
+
 $supported = file_get_contents('https://github.com/mlocati/docker-php-extension-installer/raw/refs/heads/master/data/supported-extensions');
 
 $version = $argv[1] ?? '';
@@ -60,6 +67,10 @@ $supportedExtensions = implode(
         static fn ($extension) => !in_array($extension, $blacklist, true),
     ),
 );
+
+foreach ($pinned[$version] ?? [] as $extension => $extensionVersion) {
+    $supportedExtensions = preg_replace("/(?<=^| ){$extension}(?= |$)/", "{$extension}-{$extensionVersion}", $supportedExtensions);
+}
 
 $dockerFile = file_get_contents($dockerFilePath);
 
